@@ -94,6 +94,52 @@
     .toast.show{opacity:1;transform:translate(-50%,0)}
     @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding:54px 0}.hero-art{min-height:320px}.cards{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:1fr}.nav-links{display:none}}
     @media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}.nav .btn{padding:10px 14px;font-size:12px}.brand-name{font-size:15px}.hero-art{min-height:290px}.bottle{transform:scale(.86) rotate(-7deg)}.cards{grid-template-columns:1fr}.card{min-height:unset}.order-panel{padding:18px}.order-actions{flex-direction:column}.order-actions .btn{width:100%}section{padding:58px 0}}
+    :root{
+      --purple:#7838c8;--purple-dark:#32105b;--lavender:#28163b;
+      --ink:#f6f1fb;--muted:#b6aabd;--line:#49345c;--white:#170d20;
+      --soft:#1e1229;--shadow:0 20px 55px rgba(7,3,12,.42);
+      color-scheme:dark;
+    }
+    body{background:#130a1a;color:var(--ink)}
+    header{background:rgba(19,10,26,.88);border-bottom-color:#49345c}
+    .brand-name span,.nav-links{color:#b6aabd}
+    .nav-links a:hover{color:#cba6ff}
+    .btn-primary,.add-btn{background:linear-gradient(135deg,#9a5be2,#7131b4);box-shadow:0 10px 26px rgba(120,56,200,.28)}
+    .btn-light{background:#24152f;color:#e6d1ff;border-color:#59416d}
+    .hero{background:radial-gradient(ellipse at 78% 20%,rgba(128,66,181,.3),transparent 42%),linear-gradient(125deg,#170d20 16%,#241230 62%,#190d23)}
+    .eyebrow{color:#d6b8ff;background:#342047}
+    h1 em{color:#bd8cff}
+    .hero p,.section-head p,.card p,.order-intro p,.benefit p{color:var(--muted)}
+    .hero-note{color:#a998b3}
+    .hero-art{background:radial-gradient(circle at 50% 42%,#68408a 0,#38224c 43%,#21112e 78%);border:1px solid #63477a;box-shadow:inset 0 0 80px rgba(189,140,255,.12)}
+    .orb{background:rgba(223,195,255,.12)}
+    .bottle-label{background:#f1e8fb;color:#3b175e}
+    .float-tag{background:#261632;border-color:#59416d;color:#f6f1fb;box-shadow:var(--shadow)}
+    .flavors,.order,.why{background:#1a1023}
+    .card,.order-panel,.benefit{background:linear-gradient(145deg,#281735,#21132c);border-color:#49345c;box-shadow:0 12px 34px rgba(5,2,10,.24)}
+    .card:hover{box-shadow:0 22px 48px rgba(7,3,12,.52);border-color:#79539b}
+    .visual-classic{background:linear-gradient(135deg,#583574,#382248)}
+    .visual-strawberry{background:linear-gradient(135deg,#633047,#3b1c35)}
+    .visual-passion{background:linear-gradient(135deg,#66502c,#392b26)}
+    .tag,.count{color:#d5b5ff;background:#39234d}
+    .order-row{border-color:#49345c;background:#21132c}
+    .qty button{background:#30203b;border-color:#604778;color:#dfc4ff}
+    .order-footer{border-color:#49345c}
+    .name-field{background:#190f21;border-color:#59416d;color:#f6f1fb}
+    .name-field::placeholder{color:#94829f}
+    .name-field:focus{border-color:#b989f2;box-shadow:0 0 0 3px rgba(120,56,200,.24)}
+    .empty{background:#21132c;color:#b6aabd}
+    .why{background:linear-gradient(135deg,#241331,#1b1024 68%,#271336)}
+    .benefit-icon{background:#39234d}
+    .final-cta{background:radial-gradient(ellipse at 50% 0,#7742a4,#401b61 55%,#24102f);border-block:1px solid #63417b}
+    footer{background:#100817;color:#b6aabd;border-top:1px solid #382444}
+    .social{color:#d0a8ff}
+    .toast{background:#341c48;border:1px solid #765392}
+    .instagram-float{position:fixed;right:24px;bottom:24px;z-index:20;width:62px;height:62px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#bc76fa,#762fbe 62%,#4e1d85);box-shadow:0 12px 30px rgba(8,3,14,.55),0 0 0 1px rgba(255,255,255,.22) inset;transition:transform .2s,filter .2s}
+    .instagram-float:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.08)}
+    .instagram-float:focus-visible{outline:3px solid #e2c7ff;outline-offset:4px}
+    .instagram-float svg{width:29px;height:29px}
+    @media(max-width:540px){.instagram-float{right:16px;bottom:16px;width:56px;height:56px;border-radius:19px}}
   </style>
 </head>
 <body>
@@ -215,11 +261,14 @@
       <div>© <span id="year"></span> Açaí Royale</div>
     </div>
   </footer>
+  <button class="instagram-float" type="button" onclick="sendOrder()" aria-label="Enviar sabores escolhidos para o Direct da Açaí Royale Gourmet" title="Enviar pedido pelo Instagram">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg>
+  </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     // PERSONALIZE AQUI: coloque o @ do Instagram sem o símbolo @.
-    const INSTAGRAM_USERNAME = "SEU_USUARIO";
+    const INSTAGRAM_USERNAME = "acairoyalegourmet";
 
     const flavors = {
       classico: { name: "Açaí Clássico", description: "Açaí + leite condensado + leite em pó" },
