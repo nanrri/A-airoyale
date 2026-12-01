@@ -1,1 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d35c5">
+  <meta name="description" content="Açaí Royale: escolha seu sabor favorito e faça seu pedido pelo Instagram.">
+  <title>Açaí Royale | Seu momento, do seu jeito</title>
+  <style>
+    :root{
+      --purple:#7138c8;--purple-dark:#4d238f;--lavender:#f2ebff;
+      --ink:#24212b;--muted:#77727f;--line:#e9e5ef;--white:#fff;
+      --soft:#f8f7fa;--shadow:0 18px 50px rgba(52,29,85,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.55}
+    button,a{font:inherit}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,229,239,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8c56df,#55249d);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 7px 18px #7138c833}
+    .brand-name{font-size:17px}.brand-name span{display:block;font-size:9px;letter-spacing:.28em;color:var(--muted);font-weight:700;margin-top:-3px}
+    .nav-links{display:flex;align-items:center;gap:26px;color:#5e5967;font-size:14px;font-weight:650}
+    .nav-links a:hover{color:var(--purple)}
+    .btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s ease}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn-primary{background:var(--purple);color:#fff;box-shadow:0 9px 22px #7138c833}
+    .btn-light{background:#fff;color:var(--purple);border:1px solid var(--line)}
+    .hero{padding:76px 0 70px;background:radial-gradient(ellipse at 82% 20%,#eee4ff 0,transparent 38%),linear-gradient(120deg,#fff 35%,#faf8fd)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--purple);background:var(--lavender);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.055em;margin:20px 0 18px}
+    h1 em{font-style:normal;color:var(--purple)}
+    .hero p{font-size:17px;color:var(--muted);max-width:510px;margin:0 0 27px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-note{font-size:12px;color:#8b8493;margin-top:18px}
+    .hero-art{min-height:390px;border-radius:34px;background:linear-gradient(145deg,#e9ddff,#f8f5fc 55%,#e4d5fb);position:relative;display:grid;place-items:center;overflow:hidden}
+    .orb{position:absolute;border-radius:50%;background:#fff8;filter:blur(1px)}
+    .orb.one{width:190px;height:190px;top:-55px;right:-35px}.orb.two{width:130px;height:130px;bottom:-45px;left:-20px}
+    .bottle{position:relative;width:170px;height:265px;border-radius:32px 32px 39px 39px;background:linear-gradient(90deg,#55239b,#8a55d7 48%,#57269c);box-shadow:22px 28px 35px #44207833;transform:rotate(-7deg);display:flex;align-items:center;justify-content:center}
+    .bottle:before{content:"";position:absolute;width:72px;height:27px;top:-22px;border-radius:9px 9px 4px 4px;background:#f7f5fa;box-shadow:inset 0 -5px #ded8e8}
+    .bottle:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;border-radius:24px 24px 30px 30px}
+    .bottle-label{position:relative;z-index:1;background:#fff;color:var(--purple-dark);width:135px;padding:17px 8px;text-align:center;border-radius:12px;box-shadow:0 5px 18px #30145b30}
+    .bottle-label b{display:block;font-size:15px;letter-spacing:.08em}.bottle-label small{display:block;font-size:8px;letter-spacing:.22em;margin-top:5px}
+    .float-tag{position:absolute;background:#fff;border:1px solid #fff;border-radius:16px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;font-weight:800}
+    .tag-top{top:45px;left:30px}.tag-bottom{bottom:42px;right:25px}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 36px}
+    .section-head .eyebrow{margin-bottom:12px}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}
+    .section-head p{margin:0;color:var(--muted)}
+    .flavors{background:var(--soft)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 28px #38215c08;display:flex;flex-direction:column;min-height:330px;transition:.2s}
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .flavor-visual{height:130px;border-radius:17px;display:grid;place-items:center;font-size:58px;margin-bottom:19px}
+    .visual-classic{background:linear-gradient(135deg,#eadcff,#c9a9f2)}
+    .visual-strawberry{background:linear-gradient(135deg,#ffe5ef,#f5b6ce)}
+    .visual-passion{background:linear-gradient(135deg,#fff0c9,#f8d77b)}
+    .card h3{font-size:20px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 17px;flex:1}
+    .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .tag{font-size:11px;color:var(--purple);font-weight:850;background:var(--lavender);padding:6px 9px;border-radius:999px}
+    .add-btn{border:0;background:var(--purple);color:#fff;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:850;cursor:pointer}
+    .order{background:#fff}
+    .order-panel{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+    .order-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+    .order-intro h3{margin:0;font-size:21px}.order-intro p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .count{background:var(--lavender);color:var(--purple);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:850;white-space:nowrap}
+    .order-list{display:grid;gap:10px}
+    .empty{padding:22px;text-align:center;color:var(--muted);background:var(--soft);border-radius:16px;font-size:14px}
+    .order-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:15px}
+    .order-row strong{display:block;font-size:14px}.order-row small{color:var(--muted)}
+    .qty{display:flex;align-items:center;gap:10px}.qty button{width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--purple);font-weight:900;cursor:pointer}
+    .order-footer{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+    .field-label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
+    .name-field{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;outline:none;margin-bottom:14px}
+    .name-field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7138c81a}
+    .order-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .order-actions .btn{flex:1}
+    .hint{font-size:11px;color:var(--muted);margin:12px 0 0}
+    .why{background:var(--lavender)}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .benefit{background:#fff;border-radius:20px;padding:22px}.benefit b{display:block;margin:10px 0 5px}.benefit p{margin:0;color:var(--muted);font-size:13px}
+    .benefit-icon{width:42px;height:42px;border-radius:13px;background:var(--lavender);display:grid;place-items:center;font-size:20px}
+    .final-cta{padding:65px 0;background:linear-gradient(120deg,#51218f,#8248d1);color:#fff;text-align:center}
+    .final-cta p{color:#eee3ff;margin:0 auto 22px;max-width:520px}
+    footer{padding:25px 0;background:#f8f7fa;color:#77727f;font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .social{color:var(--purple);font-weight:850}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#24212b;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding:54px 0}.hero-art{min-height:320px}.cards{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:1fr}.nav-links{display:none}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}.nav .btn{padding:10px 14px;font-size:12px}.brand-name{font-size:15px}.hero-art{min-height:290px}.bottle{transform:scale(.86) rotate(-7deg)}.cards{grid-template-columns:1fr}.card{min-height:unset}.order-panel{padding:18px}.order-actions{flex-direction:column}.order-actions .btn{width:100%}section{padding:58px 0}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Açaí Royale - início">
+        <span class="brand-mark">✦</span><span class="brand-name">AÇAÍ ROYALE<span>EXPERIÊNCIA EM AÇAÍ</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sabores">Sabores</a><a href="#pedido">Monte seu pedido</a><a href="#sobre">Por que Royale?</a>
+      </nav>
+      <a class="btn btn-primary" href="#sabores">Escolher meu açaí <span>→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">✦ Seu momento merece Royale</span>
+          <h1>Seu açaí favorito.<br><em>Do seu jeito.</em></h1>
+          <p>Escolha sua combinação, monte seu pedido e venha descobrir um jeito ainda mais gostoso de aproveitar seu momento.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#sabores">Quero escolher meu sabor <span>→</span></a>
+            <a class="btn btn-light" href="#pedido">Montar pedido</a>
+          </div>
+          <div class="hero-note">Escolha seus sabores com facilidade e consulte os detalhes pelo Instagram.</div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de uma garrafinha roxa Açaí Royale">
+          <span class="orb one"></span><span class="orb two"></span>
+          <div class="float-tag tag-top">💜 Feito para seu momento</div>
+          <div class="bottle"><div class="bottle-label"><b>AÇAÍ ROYALE</b><small>UMA EXPERIÊNCIA ESPECIAL</small></div></div>
+          <div class="float-tag tag-bottom">✨ Escolha. Peça. Aproveite.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flavors" id="sabores">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Nosso cardápio</span>
+          <h2>Qual vai ser o seu Royale?</h2>
+          <p>Três combinações para você encontrar sua próxima favorita. Toque em “Adicionar” para montar seu pedido.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="flavor-visual visual-classic" aria-hidden="true">🍇</div>
+            <h3>Açaí Clássico</h3>
+            <p>Açaí com leite condensado e leite em pó. Uma combinação cremosa para quem ama o sabor clássico.</p>
+            <div class="card-bottom"><span class="tag">O clássico queridinho</span><button class="add-btn" onclick="addItem('classico')">Adicionar +</button></div>
+          </article>
+          <article class="card">
+            <div class="flavor-visual visual-strawberry" aria-hidden="true">🍓</div>
+            <h3>Açaí com Morango</h3>
+            <p>Açaí com morango e um toque especial de leite em pó. Uma combinação frutada e irresistível.</p>
+            <div class="card-bottom"><span class="tag">Toque frutado</span><button class="add-btn" onclick="addItem('morango')">Adicionar +</button></div>
+          </article>
+          <article class="card">
+            <div class="flavor-visual visual-passion" aria-hidden="true">🥭</div>
+            <h3>Mousse de Maracujá</h3>
+            <p>Açaí com mousse de maracujá, leite condensado e leite em pó. Equilíbrio especial entre cremosidade e sabor.</p>
+            <div class="card-bottom"><span class="tag">Combinação especial</span><button class="add-btn" onclick="addItem('maracuja')">Adicionar +</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="pedido">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">É fácil pedir</span>
+          <h2>Monte seu pedido em poucos toques</h2>
+          <p>Adicione seus sabores, ajuste as quantidades e envie sua seleção pelo Instagram.</p>
+        </div>
+        <div class="order-panel">
+          <div class="order-intro"><div><h3>Seu pedido Royale</h3><p>Confira os sabores que você escolheu.</p></div><span class="count" id="item-count">0 itens</span></div>
+          <div class="order-list" id="order-list"><div class="empty">Seu pedido está esperando por você. Escolha um sabor acima para começar! 💜</div></div>
+          <div class="order-footer">
+            <label class="field-label" for="customer-name">Seu nome (opcional)</label>
+            <input class="name-field" id="customer-name" type="text" maxlength="50" placeholder="Como podemos chamar você?">
+            <div class="order-actions">
+              <button class="btn btn-primary" onclick="sendOrder()">Enviar pedido pelo Instagram ↗</button>
+              <button class="btn btn-light" onclick="clearOrder()">Limpar pedido</button>
+            </div>
+            <p class="hint">Ao continuar, seu pedido será copiado. No Instagram, é só abrir a conversa e colar a mensagem. Valores, disponibilidade e entrega são confirmados no atendimento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">A experiência Royale</span>
+          <h2>Seu momento, sua combinação</h2>
+          <p>Escolher seu açaí deve ser tão gostoso quanto aproveitar cada gole.</p>
+        </div>
+        <div class="benefits">
+          <div class="benefit"><span class="benefit-icon">💜</span><b>Combinações para escolher</b><p>Encontre o sabor que combina com sua vontade de hoje.</p></div>
+          <div class="benefit"><span class="benefit-icon">📲</span><b>Pedido sem complicação</b><p>Monte sua seleção no site e continue o atendimento pelo Instagram.</p></div>
+          <div class="benefit"><span class="benefit-icon">✨</span><b>Um toque especial</b><p>Uma experiência pensada para transformar sua pausa em um momento gostoso.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap">
+        <h2>Já escolheu seu sabor?</h2>
+        <p>Seu próximo momento favorito pode começar agora. Monte seu pedido e fale com a Açaí Royale.</p>
+        <a class="btn btn-light" href="#sabores">Escolher meu açaí agora ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong style="color:#4d238f">AÇAÍ ROYALE</strong> · Seu momento, do seu jeito.</div>
+      <a class="social" id="instagram-footer" href="https://www.instagram.com/" target="_blank" rel="noopener">Acompanhe no Instagram ↗</a>
+      <div>© <span id="year"></span> Açaí Royale</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // PERSONALIZE AQUI: coloque o @ do Instagram sem o símbolo @.
+    const INSTAGRAM_USERNAME = "SEU_USUARIO";
+
+    const flavors = {
+      classico: { name: "Açaí Clássico", description: "Açaí + leite condensado + leite em pó" },
+      morango: { name: "Açaí com Morango", description: "Açaí + morango + leite em pó" },
+      maracuja: { name: "Mousse de Maracujá", description: "Açaí + mousse de maracujá + leite condensado + leite em pó" }
+    };
+    const cart = {};
+    const list = document.getElementById("order-list");
+    const count = document.getElementById("item-count");
+
+    function addItem(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      toast(flavors[id].name + " adicionado ao seu pedido!");
+    }
+    function changeQty(id, amount) {
+      cart[id] = (cart[id] || 0) + amount;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+    function clearOrder() {
+      Object.keys(cart).forEach(key => delete cart[key]);
+      renderCart();
+      toast("Seu pedido foi limpo.");
+    }
+    function renderCart() {
+      const ids = Object.keys(cart);
+      const total = ids.reduce((sum, id) => sum + cart[id], 0);
+      count.textContent = total + (total === 1 ? " item" : " itens");
+      if (!ids.length) {
+        list.innerHTML = '<div class="empty">Seu pedido está esperando por você. Escolha um sabor acima para começar! 💜</div>';
+        return;
+      }
+      list.innerHTML = ids.map(id => `
+        <div class="order-row">
+          <div><strong>${flavors[id].name}</strong><small>${flavors[id].description}</small></div>
+          <div class="qty">
+            <button type="button" aria-label="Diminuir ${flavors[id].name}" onclick="changeQty('${id}',-1)">−</button>
+            <strong>${cart[id]}</strong>
+            <button type="button" aria-label="Aumentar ${flavors[id].name}" onclick="changeQty('${id}',1)">+</button>
+          </div>
+        </div>`).join("");
+    }
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+    async function sendOrder() {
+      const ids = Object.keys(cart);
+      if (!ids.length) {
+        toast("Adicione pelo menos um sabor antes de continuar.");
+        document.getElementById("sabores").scrollIntoView({behavior:"smooth"});
+        return;
+      }
+      const customer = document.getElementById("customer-name").value.trim();
+      const lines = ids.map(id => `• ${flavors[id].name} — ${cart[id]} unidade(s)`);
+      const message = [
+        "Olá, Açaí Royale! 💜 Quero fazer um pedido:",
+        "",
+        ...lines,
+        "",
+        customer ? `Nome: ${customer}` : "",
+        "Podem me informar os valores e a disponibilidade, por favor?"
+      ].filter(Boolean).join("\n");
+
+      try {
+        await navigator.clipboard.writeText(message);
+        toast("Pedido copiado! Abrindo o Instagram…");
+      } catch (e) {
+        toast("Não foi possível copiar automaticamente. Confira o pedido e tente novamente.");
+      }
+      const username = INSTAGRAM_USERNAME.trim().replace(/^@/, "");
+      const url = username && username !== "SEU_USUARIO"
+        ? `https://ig.me/m/${encodeURIComponent(username)}`
+        : "https://www.instagram.com/";
+      window.open(url, "_blank", "noopener,noreferrer");
+      if (username === "SEU_USUARIO") {
+        setTimeout(() => toast("Configure seu @ do Instagram no código para abrir a conversa certa."), 1200);
+      }
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("instagram-footer").href =
+      INSTAGRAM_USERNAME !== "SEU_USUARIO"
+        ? `https://www.instagram.com/${encodeURIComponent(INSTAGRAM_USERNAME.replace(/^@/, ""))}/`
+        : "https://www.instagram.com/";
+    renderCart();
+  </script>
+</body>
+</html>
 
