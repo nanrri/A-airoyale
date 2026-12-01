@@ -90,16 +90,18 @@
 
       const actions = document.createElement("div");
       actions.className = "actions";
-      if (order.paymentStatus === "Aguardando confirmação do Pix") {
-        const confirm = createText("button", "button", "Confirmar pagamento");
+      const isPaid = order.paymentStatus === "Pagamento confirmado" || order.orderStatus === "Pagamento confirmado";
+      const isCancelled = order.paymentStatus === "Cancelado" || order.orderStatus === "Cancelado";
+      if (!isPaid && !isCancelled) {
+        const confirm = createText("button", "button", "Confirmar após conferir Pix");
         confirm.type = "button";
         confirm.addEventListener("click", () => updateOrder(order.id, "confirm", confirm));
         actions.append(confirm);
       }
-      if (order.paymentStatus !== "Pagamento confirmado") {
-        const cancel = createText("button", "button button-outline", order.paymentStatus === "Cancelado" ? "Pedido cancelado" : "Cancelar pedido");
+      if (!isPaid) {
+        const cancel = createText("button", "button button-outline", isCancelled ? "Pedido cancelado" : "Cancelar pedido");
         cancel.type = "button";
-        cancel.disabled = order.paymentStatus === "Cancelado";
+        cancel.disabled = isCancelled;
         if (!cancel.disabled) cancel.addEventListener("click", () => updateOrder(order.id, "cancel", cancel));
         actions.append(cancel);
       }

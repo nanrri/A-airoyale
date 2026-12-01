@@ -98,7 +98,7 @@
     <section class="closing"><div class="wrap"><span class="kicker">O PRÓXIMO MOMENTO É SEU</span><h2>Seu momento de sabor começa com uma escolha.</h2><p>Escolha sua combinação favorita e deixe a Açaí Royale fazer parte da sua pausa de hoje.</p><a class="button button-primary" href="#sabores">ESCOLHER MEU AÇAÍ <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
   </main>
   <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-wordmark">AÇAÍ ROYALE<small>GOURMET</small></span></a><p>Uma pausa com mais sabor. Feita para o seu momento.</p></div><a class="footer-social" id="instagram-footer" href="https://www.instagram.com/acairoyalegourmet/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg>@acairoyalegourmet <span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© <span id="year"></span> Açaí Royale Gourmet. Todos os direitos reservados.</span><span>Feito para transformar sua pausa em um momento especial.</span></div></div></footer>
-  <button class="instagram-float" id="instagram-order" type="button" aria-label="Preparar pedido e abrir Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg></button>
+  <button class="instagram-float" id="instagram-order" type="button" aria-label="Ir para o pedido"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const INSTAGRAM_USERNAME = "acairoyalegourmet";
@@ -352,8 +352,8 @@
       }
       if (orderBusy) return;
       if (!currentOrder && !getCustomerDetails()) return;
-      if (openInstagram) window.open(`https://ig.me/m/${encodeURIComponent(INSTAGRAM_USERNAME)}`, "_blank", "noopener,noreferrer");
       orderBusy = true;
+      const directWindow = openInstagram ? window.open("about:blank", "_blank") : null;
       const submitButton = document.getElementById("send-order");
       submitButton.disabled = true;
       try {
@@ -372,9 +372,14 @@
           "Pagamento confirmado somente após conferência manual do recebimento na CAIXA."
         ].join("\n");
         const copied = await copyOrder(message);
-        showToast(copied ? "Resumo copiado. Cole a mensagem no Direct do Instagram para conversar conosco." : "Pedido registrado. Envie o número do pedido pelo Direct do Instagram.");
+        if (directWindow) {
+          directWindow.opener = null;
+          directWindow.location.replace(`https://ig.me/m/${encodeURIComponent(INSTAGRAM_USERNAME)}`);
+        }
+        showToast(copied ? "Pedido registrado. Resumo copiado para o Direct do Instagram." : "Pedido registrado. Envie o número do pedido pelo Direct do Instagram.");
         await refreshOrderStatus();
       } catch (error) {
+        if (directWindow && !directWindow.closed) directWindow.close();
         showToast(error.message || "Não foi possível registrar o pedido. Tente novamente.");
       } finally {
         orderBusy = false;
@@ -423,7 +428,10 @@
       showToast("Sua sacola foi limpa.");
     });
     document.getElementById("send-order").addEventListener("click", () => sendOrder(true));
-    document.getElementById("instagram-order").addEventListener("click", () => sendOrder(true));
+    document.getElementById("instagram-order").addEventListener("click", () => {
+      document.getElementById("pedido").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("customer-name").focus({ preventScroll: true });
+    });
     document.getElementById("year").textContent = new Date().getFullYear();
     const menuToggle = document.querySelector(".menu-toggle");
     const navigation = document.getElementById("main-navigation");

@@ -210,7 +210,7 @@ async function handleApi(req, res, pathname, searchParams) {
 
   if (pathname === "/api/admin/orders" && req.method === "GET") {
     if (!isOwner(req)) return sendJson(res, 401, { error: "Autenticação necessária." }), true;
-    const orders = await db.select().from(royaleOrders).orderBy(desc(royaleOrders.createdAt)).limit(200);
+    const orders = await db.select().from(royaleOrders).orderBy(desc(royaleOrders.createdAt));
     sendJson(res, 200, { orders: orders.map(serializeOrder) });
     return true;
   }
@@ -225,7 +225,13 @@ async function handleApi(req, res, pathname, searchParams) {
     let updated;
     if (body.action === "confirm") {
       updated = await db.update(royaleOrders).set({ paymentStatus: PAID, orderStatus: PAID })
-        .where(and(eq(royaleOrders.id, orderId), eq(royaleOrders.paymentStatus, PIX_PENDING), eq(royaleOrders.orderStatus, PIX_PENDING)))
+        .where(and(
+          eq(royaleOrders.id, orderId),
+          ne(royaleOrders.paymentStatus, PAID),
+          ne(royaleOrders.paymentStatus, CANCELLED),
+          ne(royaleOrders.orderStatus, PAID),
+          ne(royaleOrders.orderStatus, CANCELLED),
+        ))
         .returning();
     } else if (body.action === "cancel") {
       updated = await db.update(royaleOrders).set({ paymentStatus: CANCELLED, orderStatus: CANCELLED })
