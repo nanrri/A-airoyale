@@ -263,15 +263,14 @@ async function handleApi(req, res, pathname, searchParams) {
       items.push({ productId, name: PRODUCTS[productId], quantity, unitPriceCents: UNIT_PRICE_CENTS });
     }
     if (totalQuantity > 30) return sendJson(res, 400, { error: "O limite deste pedido é de 30 unidades." }), true;
-    const pixReported = body.pixReported === true;
     const accessToken = crypto.randomBytes(32).toString("base64url");
     const [created] = await db.insert(royaleOrders).values({
       customerName,
       customerContact,
       items,
       totalCents: totalQuantity * UNIT_PRICE_CENTS,
-      paymentStatus: pixReported ? PIX_PENDING : PIX_UNREPORTED,
-      orderStatus: pixReported ? PIX_PENDING : "Novo pedido",
+      paymentStatus: PIX_PENDING,
+      orderStatus: PIX_PENDING,
       publicTokenHash: hashToken(accessToken),
     }).returning();
     sendJson(res, 201, { order: publicOrderStatus(created), accessToken });

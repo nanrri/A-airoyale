@@ -93,7 +93,7 @@
       const isPaid = order.paymentStatus === "Pagamento confirmado" || order.orderStatus === "Pagamento confirmado";
       const isCancelled = order.paymentStatus === "Cancelado" || order.orderStatus === "Cancelado";
       if (!isPaid && !isCancelled) {
-        const confirm = createText("button", "button", "Confirmar após conferir Pix");
+        const confirm = createText("button", "button", "Confirmar Pix");
         confirm.type = "button";
         confirm.addEventListener("click", () => updateOrder(order.id, "confirm", confirm));
         actions.append(confirm);
