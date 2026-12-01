@@ -1,364 +1,240 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6d35c5">
-  <meta name="description" content="Açaí Royale: escolha seu sabor favorito e faça seu pedido pelo Instagram.">
-  <title>Açaí Royale | Seu momento, do seu jeito</title>
+  <meta name="theme-color" content="#150d1b">
+  <meta name="description" content="Açaí Royale Gourmet: açaí cremoso, combinações especiais e um momento de sabor feito para você.">
+  <title>Açaí Royale Gourmet | Seu momento de sabor começa aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --purple:#7138c8;--purple-dark:#4d238f;--lavender:#f2ebff;
-      --ink:#24212b;--muted:#77727f;--line:#e9e5ef;--white:#fff;
-      --soft:#f8f7fa;--shadow:0 18px 50px rgba(52,29,85,.10);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.55}
-    button,a{font:inherit}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,229,239,.8)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}
-    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8c56df,#55249d);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 7px 18px #7138c833}
-    .brand-name{font-size:17px}.brand-name span{display:block;font-size:9px;letter-spacing:.28em;color:var(--muted);font-weight:700;margin-top:-3px}
-    .nav-links{display:flex;align-items:center;gap:26px;color:#5e5967;font-size:14px;font-weight:650}
-    .nav-links a:hover{color:var(--purple)}
-    .btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s ease}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
-    .btn-primary{background:var(--purple);color:#fff;box-shadow:0 9px 22px #7138c833}
-    .btn-light{background:#fff;color:var(--purple);border:1px solid var(--line)}
-    .hero{padding:76px 0 70px;background:radial-gradient(ellipse at 82% 20%,#eee4ff 0,transparent 38%),linear-gradient(120deg,#fff 35%,#faf8fd)}
-    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--purple);background:var(--lavender);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
-    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.055em;margin:20px 0 18px}
-    h1 em{font-style:normal;color:var(--purple)}
-    .hero p{font-size:17px;color:var(--muted);max-width:510px;margin:0 0 27px}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-    .hero-note{font-size:12px;color:#8b8493;margin-top:18px}
-    .hero-art{min-height:390px;border-radius:34px;background:linear-gradient(145deg,#e9ddff,#f8f5fc 55%,#e4d5fb);position:relative;display:grid;place-items:center;overflow:hidden}
-    .orb{position:absolute;border-radius:50%;background:#fff8;filter:blur(1px)}
-    .orb.one{width:190px;height:190px;top:-55px;right:-35px}.orb.two{width:130px;height:130px;bottom:-45px;left:-20px}
-    .bottle{position:relative;width:170px;height:265px;border-radius:32px 32px 39px 39px;background:linear-gradient(90deg,#55239b,#8a55d7 48%,#57269c);box-shadow:22px 28px 35px #44207833;transform:rotate(-7deg);display:flex;align-items:center;justify-content:center}
-    .bottle:before{content:"";position:absolute;width:72px;height:27px;top:-22px;border-radius:9px 9px 4px 4px;background:#f7f5fa;box-shadow:inset 0 -5px #ded8e8}
-    .bottle:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;border-radius:24px 24px 30px 30px}
-    .bottle-label{position:relative;z-index:1;background:#fff;color:var(--purple-dark);width:135px;padding:17px 8px;text-align:center;border-radius:12px;box-shadow:0 5px 18px #30145b30}
-    .bottle-label b{display:block;font-size:15px;letter-spacing:.08em}.bottle-label small{display:block;font-size:8px;letter-spacing:.22em;margin-top:5px}
-    .float-tag{position:absolute;background:#fff;border:1px solid #fff;border-radius:16px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;font-weight:800}
-    .tag-top{top:45px;left:30px}.tag-bottom{bottom:42px;right:25px}
-    section{padding:76px 0}
-    .section-head{text-align:center;max-width:650px;margin:0 auto 36px}
-    .section-head .eyebrow{margin-bottom:12px}
-    h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}
-    .section-head p{margin:0;color:var(--muted)}
-    .flavors{background:var(--soft)}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 28px #38215c08;display:flex;flex-direction:column;min-height:330px;transition:.2s}
-    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-    .flavor-visual{height:130px;border-radius:17px;display:grid;place-items:center;font-size:58px;margin-bottom:19px}
-    .visual-classic{background:linear-gradient(135deg,#eadcff,#c9a9f2)}
-    .visual-strawberry{background:linear-gradient(135deg,#ffe5ef,#f5b6ce)}
-    .visual-passion{background:linear-gradient(135deg,#fff0c9,#f8d77b)}
-    .card h3{font-size:20px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 17px;flex:1}
-    .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .tag{font-size:11px;color:var(--purple);font-weight:850;background:var(--lavender);padding:6px 9px;border-radius:999px}
-    .add-btn{border:0;background:var(--purple);color:#fff;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:850;cursor:pointer}
-    .order{background:#fff}
-    .order-panel{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
-    .order-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
-    .order-intro h3{margin:0;font-size:21px}.order-intro p{margin:4px 0 0;color:var(--muted);font-size:13px}
-    .count{background:var(--lavender);color:var(--purple);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:850;white-space:nowrap}
-    .order-list{display:grid;gap:10px}
-    .empty{padding:22px;text-align:center;color:var(--muted);background:var(--soft);border-radius:16px;font-size:14px}
-    .order-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:15px}
-    .order-row strong{display:block;font-size:14px}.order-row small{color:var(--muted)}
-    .qty{display:flex;align-items:center;gap:10px}.qty button{width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--purple);font-weight:900;cursor:pointer}
-    .order-footer{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
-    .field-label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
-    .name-field{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;outline:none;margin-bottom:14px}
-    .name-field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7138c81a}
-    .order-actions{display:flex;flex-wrap:wrap;gap:10px}
-    .order-actions .btn{flex:1}
-    .hint{font-size:11px;color:var(--muted);margin:12px 0 0}
-    .why{background:var(--lavender)}
-    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .benefit{background:#fff;border-radius:20px;padding:22px}.benefit b{display:block;margin:10px 0 5px}.benefit p{margin:0;color:var(--muted);font-size:13px}
-    .benefit-icon{width:42px;height:42px;border-radius:13px;background:var(--lavender);display:grid;place-items:center;font-size:20px}
-    .final-cta{padding:65px 0;background:linear-gradient(120deg,#51218f,#8248d1);color:#fff;text-align:center}
-    .final-cta p{color:#eee3ff;margin:0 auto 22px;max-width:520px}
-    footer{padding:25px 0;background:#f8f7fa;color:#77727f;font-size:12px}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-    .social{color:var(--purple);font-weight:850}
-    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#24212b;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%;text-align:center}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding:54px 0}.hero-art{min-height:320px}.cards{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:1fr}.nav-links{display:none}}
-    @media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}.nav .btn{padding:10px 14px;font-size:12px}.brand-name{font-size:15px}.hero-art{min-height:290px}.bottle{transform:scale(.86) rotate(-7deg)}.cards{grid-template-columns:1fr}.card{min-height:unset}.order-panel{padding:18px}.order-actions{flex-direction:column}.order-actions .btn{width:100%}section{padding:58px 0}}
-    :root{
-      --purple:#7838c8;--purple-dark:#32105b;--lavender:#28163b;
-      --ink:#f6f1fb;--muted:#b6aabd;--line:#49345c;--white:#170d20;
-      --soft:#1e1229;--shadow:0 20px 55px rgba(7,3,12,.42);
-      color-scheme:dark;
-    }
-    body{background:#130a1a;color:var(--ink)}
-    header{background:rgba(19,10,26,.88);border-bottom-color:#49345c}
-    .brand-name span,.nav-links{color:#b6aabd}
-    .nav-links a:hover{color:#cba6ff}
-    .btn-primary,.add-btn{background:linear-gradient(135deg,#9a5be2,#7131b4);box-shadow:0 10px 26px rgba(120,56,200,.28)}
-    .btn-light{background:#24152f;color:#e6d1ff;border-color:#59416d}
-    .hero{background:radial-gradient(ellipse at 78% 20%,rgba(128,66,181,.3),transparent 42%),linear-gradient(125deg,#170d20 16%,#241230 62%,#190d23)}
-    .eyebrow{color:#d6b8ff;background:#342047}
-    h1 em{color:#bd8cff}
-    .hero p,.section-head p,.card p,.order-intro p,.benefit p{color:var(--muted)}
-    .hero-note{color:#a998b3}
-    .hero-art{background:radial-gradient(circle at 50% 42%,#68408a 0,#38224c 43%,#21112e 78%);border:1px solid #63477a;box-shadow:inset 0 0 80px rgba(189,140,255,.12)}
-    .orb{background:rgba(223,195,255,.12)}
-    .bottle-label{background:#f1e8fb;color:#3b175e}
-    .float-tag{background:#261632;border-color:#59416d;color:#f6f1fb;box-shadow:var(--shadow)}
-    .flavors,.order,.why{background:#1a1023}
-    .card,.order-panel,.benefit{background:linear-gradient(145deg,#281735,#21132c);border-color:#49345c;box-shadow:0 12px 34px rgba(5,2,10,.24)}
-    .card:hover{box-shadow:0 22px 48px rgba(7,3,12,.52);border-color:#79539b}
-    .visual-classic{background:linear-gradient(135deg,#583574,#382248)}
-    .visual-strawberry{background:linear-gradient(135deg,#633047,#3b1c35)}
-    .visual-passion{background:linear-gradient(135deg,#66502c,#392b26)}
-    .tag,.count{color:#d5b5ff;background:#39234d}
-    .order-row{border-color:#49345c;background:#21132c}
-    .qty button{background:#30203b;border-color:#604778;color:#dfc4ff}
-    .order-footer{border-color:#49345c}
-    .name-field{background:#190f21;border-color:#59416d;color:#f6f1fb}
-    .name-field::placeholder{color:#94829f}
-    .name-field:focus{border-color:#b989f2;box-shadow:0 0 0 3px rgba(120,56,200,.24)}
-    .empty{background:#21132c;color:#b6aabd}
-    .why{background:linear-gradient(135deg,#241331,#1b1024 68%,#271336)}
-    .benefit-icon{background:#39234d}
-    .final-cta{background:radial-gradient(ellipse at 50% 0,#7742a4,#401b61 55%,#24102f);border-block:1px solid #63417b}
-    footer{background:#100817;color:#b6aabd;border-top:1px solid #382444}
-    .social{color:#d0a8ff}
-    .toast{background:#341c48;border:1px solid #765392}
-    .instagram-float{position:fixed;right:24px;bottom:24px;z-index:20;width:62px;height:62px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#bc76fa,#762fbe 62%,#4e1d85);box-shadow:0 12px 30px rgba(8,3,14,.55),0 0 0 1px rgba(255,255,255,.22) inset;transition:transform .2s,filter .2s}
-    .instagram-float:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.08)}
-    .instagram-float:focus-visible{outline:3px solid #e2c7ff;outline-offset:4px}
-    .instagram-float svg{width:29px;height:29px}
-    @media(max-width:540px){.instagram-float{right:16px;bottom:16px;width:56px;height:56px;border-radius:19px}}
+    :root{color-scheme:dark;--bg:#150d1b;--panel:#211529;--panel-soft:#291b32;--purple:#7d42a7;--purple-bright:#a66bd0;--lavender:#d9b9ef;--text:#f5eff7;--muted:#b7a9bd;--subtle:#887b8d;--line:#49374f;--gold:#d9bd89;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--shadow:0 24px 70px #09060c88}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--lavender);outline-offset:4px}.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+    .announcement{background:#21142a;border-bottom:1px solid #382744;color:#c6b4cd;text-align:center;padding:8px 14px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.announcement strong{color:#e3c6f7;font-weight:700}
+    .site-header{position:sticky;top:0;z-index:20;background:#150d1beF;border-bottom:1px solid #ffffff10;backdrop-filter:blur(16px)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #a66bd066;border-radius:50%;color:var(--lavender);font:600 22px var(--serif);background:radial-gradient(circle at 40% 30%,#8f58b144,#341e42)}.brand-wordmark{font-size:14px;letter-spacing:.18em;font-weight:800;line-height:1.2}.brand-wordmark small{display:block;font-size:8px;letter-spacing:.34em;color:var(--muted);font-weight:600;margin-top:5px}.nav-links{display:flex;align-items:center;gap:30px;color:#c4b8c8;font-size:12px;font-weight:600}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--lavender)}.nav-actions{display:flex;align-items:center;gap:14px}.cart-link{height:44px;display:flex;align-items:center;gap:9px;color:var(--text);font-size:12px;font-weight:700}.cart-link svg{width:20px;height:20px;color:var(--lavender)}.cart-count{min-width:19px;height:19px;border-radius:50%;display:grid;place-items:center;padding:0 5px;background:var(--purple);font-size:10px}.menu-toggle{display:none;background:transparent;color:var(--text);border:1px solid var(--line);width:42px;height:42px;border-radius:50%;place-items:center}.menu-toggle svg{width:20px}
+    .button{min-height:48px;padding:0 22px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}.button:hover{transform:translateY(-2px)}.button-primary{background:linear-gradient(120deg,#8248ae,#623181);color:#fff;box-shadow:0 12px 28px #6f3e9738}.button-primary:hover{background:linear-gradient(120deg,#9a5bc4,#754094);box-shadow:0 16px 34px #6f3e9750}.button-outline{border-color:#80628a;color:#eee0f4;background:#1b1220}.button-outline:hover{border-color:var(--lavender);background:#291b32}.button-arrow{font-size:16px;line-height:1}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 76% 44%,#46265799 0,transparent 44%),linear-gradient(110deg,#170e1c 5%,#201329 58%,#17101b 100%);border-bottom:1px solid #ffffff0d}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#ffffff08 50%,transparent 50.1%),radial-gradient(circle at 8% 10%,#9d6bbe12 0 1px,transparent 1px);background-size:auto,22px 22px;pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:54px;min-height:610px;padding-block:72px}.hero-copy{max-width:570px}.kicker{display:inline-flex;align-items:center;gap:12px;color:#d6b8e9;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}.kicker:before{content:"";width:32px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font:500 clamp(46px,6.5vw,78px)/1.06 var(--serif);letter-spacing:-.045em;margin:24px 0 22px;max-width:620px}h1 span{color:#c696e3;font-style:italic}.hero-copy>p{color:#c0b2c5;font-size:15px;line-height:1.85;max-width:480px;margin-bottom:30px}.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}.hero-footnote{display:flex;align-items:center;gap:11px;color:#a697aa;font-size:10px;letter-spacing:.06em;margin-top:29px}.hero-footnote span{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:var(--gold);font-size:0;letter-spacing:0}.hero-visual{position:relative;min-height:450px;display:grid;place-items:center}.hero-image-frame{position:absolute;inset:22px 25px 18px 25px;border-radius:48% 48% 4px 4px;overflow:hidden;border:1px solid #d3a9e233;box-shadow:0 24px 70px #07040a88;background:#281832}.hero-image-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#150b1505 28%,#150b1545 75%,#150b15c9 100%),linear-gradient(90deg,#29163544,transparent 60%)}.hero-image{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 50%;filter:saturate(.82) contrast(1.04)}.image-caption{position:absolute;bottom:46px;left:56px;z-index:2;color:#f7edf8}.image-caption small{display:block;font-size:9px;letter-spacing:.23em;text-transform:uppercase;color:#e1c9e8}.image-caption strong{font:500 22px var(--serif);display:block;margin-top:6px}.hero-seal{position:absolute;right:-4px;top:48px;z-index:3;width:108px;height:108px;display:grid;place-items:center;text-align:center;border-radius:50%;background:#24162e;border:1px solid #a777bd88;box-shadow:var(--shadow);color:#ead7f1;font:500 13px/1.35 var(--serif);transform:rotate(9deg)}.hero-seal span{display:block;width:5px;height:5px;margin:0 auto 8px;border-radius:50%;background:var(--gold);font-size:0}.hero-index{position:absolute;bottom:16px;right:28px;color:#9b819f;font-size:10px;letter-spacing:.2em}
+    .trust-strip{border-bottom:1px solid #ffffff12;background:#1a1120}.trust-items{min-height:80px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center}.trust-item{display:flex;align-items:center;justify-content:center;gap:12px;color:#d5cad9;font-size:10px;letter-spacing:.11em;text-transform:uppercase}.trust-item+.trust-item{border-left:1px solid #ffffff18}.trust-icon{color:var(--gold);font-size:16px}
+    .section{padding:108px 0}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:38px}.section-heading h2{font:500 clamp(36px,4.6vw,54px)/1.12 var(--serif);letter-spacing:-.035em;margin:13px 0 0}.section-heading p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 4px}    .menu-section{background:linear-gradient(180deg,#1b1121,#1c1222 55%,#1a1020);position:relative;overflow:hidden}.menu-section:before{content:"ROYALE";position:absolute;right:-30px;top:70px;color:#ffffff03;font:700 clamp(90px,19vw,250px)/1 var(--serif);pointer-events:none}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}.product-card{overflow:hidden;background:linear-gradient(150deg,#2a1b32,#211529 72%);border:1px solid #ffffff12;transition:transform .25s,border-color .25s,box-shadow .25s}.product-card:hover{transform:translateY(-7px);border-color:#a66bd066;box-shadow:0 23px 50px #08050b88}.product-photo{height:255px;position:relative;overflow:hidden;background:#30203a}.product-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82);transition:transform .45s,filter .45s}.product-card:hover .product-photo img{transform:scale(1.05);filter:saturate(1)}.product-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#150d1bcc)}.photo-label{position:absolute;z-index:1;top:16px;left:16px;padding:7px 10px;background:#1a1120d9;border:1px solid #ffffff1d;color:#e9d5f1;font-size:9px;letter-spacing:.15em;text-transform:uppercase}.product-body{padding:23px 23px 21px}.product-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#b79bc1;font-size:9px;letter-spacing:.15em;text-transform:uppercase}.product-body h3{font:500 25px/1.2 var(--serif);margin:12px 0 9px}.product-description{min-height:47px;color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:19px}.product-buy{padding-top:16px;border-top:1px solid #ffffff13;display:flex;align-items:center;justify-content:space-between;gap:12px}.price{font-size:19px;font-weight:700;letter-spacing:-.03em}.price small{display:block;color:#a99bad;font-size:9px;letter-spacing:.1em;font-weight:500;margin-top:1px}.add-button{height:42px;padding:0 15px;border:1px solid #a66bd066;background:#392348;color:#f3e4f9;display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,border .2s}.add-button:hover{background:#70418c;border-color:#c99ee4}.add-button span{font-size:16px}
+    .story-section{background:#150d1b;position:relative;overflow:hidden}.story-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px;align-items:center}.story-intro h2{font:500 clamp(37px,4.4vw,53px)/1.13 var(--serif);letter-spacing:-.04em;margin:16px 0}.story-intro p{color:var(--muted);font-size:13px;line-height:1.9;max-width:390px}.story-intro .button{margin-top:16px}.benefit-list{border-top:1px solid #ffffff16}.benefit{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid #ffffff16}.benefit-number{font:500 24px var(--serif);color:#b580d4}.benefit h3{font:500 21px var(--serif);margin:0 0 4px}.benefit p{font-size:11px;color:var(--muted);margin:0;line-height:1.75}
+    .cart-section{padding:96px 0;background:linear-gradient(140deg,#25172e,#1b1121 72%);border-block:1px solid #ffffff10}.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}.cart-heading h2{font:500 clamp(34px,4vw,46px) var(--serif);margin:12px 0 9px}.cart-heading p{color:var(--muted);font-size:12px;margin-bottom:25px}.cart-items{display:grid;gap:10px}.cart-empty{padding:29px;border:1px dashed #7659837d;color:#baa9c0;text-align:center;font-size:12px}.cart-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:15px 17px;background:#1a1120;border:1px solid #ffffff12}.cart-product strong{display:block;font:500 17px var(--serif)}.cart-product small{display:block;color:#a898ae;font-size:10px;margin-top:3px}.cart-unit{color:#ddc6e5;font-size:11px;white-space:nowrap}.quantity{display:flex;align-items:center;gap:10px}.quantity button{width:30px;height:30px;background:#30213a;border:1px solid #654879;color:#ead7f1;cursor:pointer}.quantity output{min-width:14px;text-align:center;font-size:12px}.summary-card{background:#180f1e;border:1px solid #ffffff16;padding:25px}.summary-card h3{font:500 22px var(--serif);margin:0 0 21px}.summary-line{display:flex;justify-content:space-between;gap:16px;color:#b9abbf;font-size:11px;padding:10px 0;border-bottom:1px solid #ffffff12}.summary-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 20px;font-weight:700}.summary-total strong{font-size:24px}.summary-card .button{width:100%}.summary-note{color:#96869b;font-size:9px;line-height:1.7;margin:13px 0 0}.clear-button{border:0;background:transparent;color:#bba9c1;text-decoration:underline;text-underline-offset:3px;font-size:10px;cursor:pointer;padding:12px 0 0}.clear-button:hover{color:var(--lavender)}
+    .closing{position:relative;text-align:center;padding:95px 0;background:radial-gradient(ellipse at 50% 120%,#72458b66,transparent 55%),linear-gradient(120deg,#21142a,#2d1938 50%,#1b1121);border-bottom:1px solid #ffffff10}.closing .kicker{justify-content:center}.closing h2{font:500 clamp(38px,5.3vw,60px)/1.12 var(--serif);max-width:740px;margin:17px auto 13px}.closing p{max-width:500px;margin:0 auto 27px;color:#c0b2c5;font-size:13px;line-height:1.8}.site-footer{padding:33px 0 28px;background:#110a16}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:25px;border-bottom:1px solid #ffffff13}.footer-brand p{color:#98899e;font-size:10px;margin:8px 0 0}.footer-social{display:inline-flex;align-items:center;gap:10px;color:#e1c9ed;font-size:11px;font-weight:700}.footer-social svg{width:19px}.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;color:#83768a;font-size:9px;letter-spacing:.04em}.instagram-float{position:fixed;right:24px;bottom:24px;z-index:30;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#a66bd0,#653281);box-shadow:0 12px 35px #09050dbb,0 0 0 1px #ffffff33 inset;transition:transform .2s}.instagram-float:hover{transform:translateY(-4px) scale(1.04)}.instagram-float svg{width:23px;height:23px}.toast{position:fixed;z-index:40;left:50%;bottom:25px;transform:translate(-50%,18px);padding:12px 18px;background:#35213d;border:1px solid #8c61a0;color:#f6eff8;font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.nav-links{gap:18px}.nav-links a{font-size:11px}.hero-grid{gap:28px;min-height:560px}.hero-visual{min-height:390px}.hero-image-frame{inset:20px 12px}.story-layout{gap:45px}.cart-layout{grid-template-columns:1fr 320px;gap:24px}.product-photo{height:215px}}
+    @media(max-width:700px){.wrap{width:min(100% - 36px,1180px)}.announcement{font-size:9px;letter-spacing:.1em}.nav{height:70px}.brand-mark{width:38px;height:38px}.brand-wordmark{font-size:12px}.nav-actions{gap:9px}.menu-toggle{display:grid}.nav-links{display:none;position:absolute;left:18px;right:18px;top:calc(100% + 1px);padding:18px;background:#1d1224;border:1px solid #ffffff19;box-shadow:var(--shadow);align-items:stretch;gap:0}.nav-links.open{display:flex;flex-direction:column}.nav-links a{padding:12px 4px;font-size:12px;border-bottom:1px solid #ffffff11}.nav-links a:last-child{border:0}.cart-link span.cart-label{display:none}.nav-actions .button{display:none}.hero-grid{grid-template-columns:1fr;gap:30px;padding-block:65px 50px}.hero-copy{max-width:600px}.hero-visual{min-height:370px;max-width:520px;width:100%;margin-inline:auto}.hero-image-frame{inset:8px 20px}.hero-seal{right:4px;top:20px}.hero-index{right:23px}.trust-items{min-height:72px}.trust-item{font-size:8px;letter-spacing:.06em;gap:7px}.section{padding:78px 0}.section-heading{display:block;margin-bottom:28px}.section-heading p{margin-top:12px}.product-grid{grid-template-columns:1fr 1fr;gap:14px}.product-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1fr}.product-card:last-child .product-photo{height:100%;min-height:240px}.product-body{padding:18px}.product-card:last-child .product-description{min-height:unset}.story-layout{grid-template-columns:1fr;gap:35px}.cart-section{padding:75px 0}.cart-layout{grid-template-columns:1fr}.summary-card{max-width:none}.footer-top{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.wrap{width:calc(100% - 30px)}.announcement{padding:7px 8px;font-size:8px}.nav{height:64px;gap:10px}.brand{gap:8px}.brand-mark{width:34px;height:34px;font-size:18px}.brand-wordmark{font-size:10px}.brand-wordmark small{font-size:7px}.cart-link{gap:6px}.cart-link svg{width:18px}.menu-toggle{width:36px;height:36px}.hero-grid{padding-top:54px}.kicker{font-size:8px;letter-spacing:.18em}.kicker:before{width:23px}h1{font-size:clamp(44px,13vw,60px);margin:20px 0 15px}.hero-copy>p{font-size:13px}.hero-buttons{flex-direction:column;align-items:stretch}.hero-buttons .button{width:100%}.hero-footnote{font-size:9px;align-items:flex-start}.hero-visual{min-height:300px}.hero-image-frame{inset:7px 12px}.hero-seal{width:82px;height:82px;font-size:10px;right:0;top:8px}.hero-seal span{font-size:15px}.image-caption{bottom:32px;left:34px}.image-caption strong{font-size:19px}.trust-items{grid-template-columns:1fr;gap:0;padding:8px 0}.trust-item{justify-content:flex-start;padding:8px 12px;font-size:9px}.trust-item+.trust-item{border-left:0;border-top:1px solid #ffffff12}.section{padding:66px 0}.section-heading h2{font-size:37px}.section-heading p{font-size:12px}.product-grid{grid-template-columns:1fr;gap:16px}.product-card:last-child{grid-column:auto;display:flex}.product-card:last-child .product-photo{height:220px;min-height:0}.product-photo{height:230px}.product-body{padding:19px}.product-body h3{font-size:23px}.product-description{min-height:0}.story-intro h2{font-size:39px}.cart-section{padding:65px 0}.cart-row{grid-template-columns:1fr auto;gap:8px 12px;padding:13px}.cart-product strong{font-size:15px}.cart-unit{grid-column:1;grid-row:2}.quantity{grid-column:2;grid-row:1 / span 2}.summary-card{padding:20px}.closing{padding:75px 0}.closing h2{font-size:40px}.footer-bottom{flex-direction:column;gap:8px}.instagram-float{width:50px;height:50px;right:15px;bottom:15px}.toast{bottom:18px;font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
-  <header>
+  <div class="announcement"><strong>Um prazer em cada colherada</strong> <span aria-hidden="true">·</span> 400 ml de puro momento Royale</div>
+  <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#inicio" aria-label="Açaí Royale - início">
-        <span class="brand-mark">✦</span><span class="brand-name">AÇAÍ ROYALE<span>EXPERIÊNCIA EM AÇAÍ</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#sabores">Sabores</a><a href="#pedido">Monte seu pedido</a><a href="#sobre">Por que Royale?</a>
+      <a class="brand" href="#inicio" aria-label="Açaí Royale Gourmet — início"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-wordmark">AÇAÍ ROYALE<small>GOURMET</small></span></a>
+      <nav class="nav-links" id="main-navigation" aria-label="Navegação principal">
+        <a href="#inicio">Início</a><a href="#sabores">Cardápio</a><a href="#diferenciais">Nossa essência</a><a href="#pedido">Seu pedido</a>
       </nav>
-      <a class="btn btn-primary" href="#sabores">Escolher meu açaí <span>→</span></a>
+      <div class="nav-actions">
+        <a class="cart-link" href="#pedido" aria-label="Ir para carrinho, 0 itens"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1" fill="currentColor"/><circle cx="18" cy="20" r="1" fill="currentColor"/></svg><span class="cart-label">Sacola</span><span class="cart-count" id="header-count">0</span></a>
+        <a class="button button-primary" href="#sabores">Escolher meu açaí <span class="button-arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      </div>
     </div>
   </header>
-
   <main>
     <section class="hero" id="inicio">
       <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">✦ Seu momento merece Royale</span>
-          <h1>Seu açaí favorito.<br><em>Do seu jeito.</em></h1>
-          <p>Escolha sua combinação, monte seu pedido e venha descobrir um jeito ainda mais gostoso de aproveitar seu momento.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#sabores">Quero escolher meu sabor <span>→</span></a>
-            <a class="btn btn-light" href="#pedido">Montar pedido</a>
-          </div>
-          <div class="hero-note">Escolha seus sabores com facilidade e consulte os detalhes pelo Instagram.</div>
+        <div class="hero-copy">
+          <span class="kicker">AÇAÍ ROYALE GOURMET · FEITO PARA VOCÊ</span>
+          <h1>Seu momento de sabor <span>começa aqui.</span></h1>
+          <p>Uma combinação irresistível de açaí e sabores especiais para transformar sua pausa em um momento Royale.</p>
+          <div class="hero-buttons"><a class="button button-primary" href="#sabores">ESCOLHER MEU AÇAÍ <span class="button-arrow" aria-hidden="true">↗</span></a><a class="button button-outline" href="#sabores">CONHECER NOSSOS SABORES</a></div>
+          <div class="hero-footnote"><span aria-hidden="true"></span> AÇAÍ CREMOSO · COMBINAÇÕES ESPECIAIS · 400 ML</div>
         </div>
-        <div class="hero-art" aria-label="Ilustração de uma garrafinha roxa Açaí Royale">
-          <span class="orb one"></span><span class="orb two"></span>
-          <div class="float-tag tag-top">💜 Feito para seu momento</div>
-          <div class="bottle"><div class="bottle-label"><b>AÇAÍ ROYALE</b><small>UMA EXPERIÊNCIA ESPECIAL</small></div></div>
-          <div class="float-tag tag-bottom">✨ Escolha. Peça. Aproveite.</div>
+        <div class="hero-visual" aria-label="Açaí servido com frutas frescas">
+          <div class="hero-image-frame"><img class="hero-image" src="https://images.pexels.com/photos/37789425/pexels-photo-37789425.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tigela de açaí com frutas frescas e granola" fetchpriority="high"><div class="image-caption"><small>UMA PAUSA COM MAIS SABOR</small><strong>Um ritual só seu.</strong></div></div>
+          <div class="hero-seal"><div><span aria-hidden="true"></span>feito com<br>carinho<br>e sabor</div></div>
+          <span class="hero-index">01 / ROYALE EXPERIENCE</span>
         </div>
       </div>
     </section>
-
-    <section class="flavors" id="sabores">
+    <section class="trust-strip" aria-label="Destaques Açaí Royale">
+      <div class="wrap trust-items"><div class="trust-item"><span class="trust-icon" aria-hidden="true">01</span>Textura cremosa, sabor marcante</div><div class="trust-item"><span class="trust-icon" aria-hidden="true">02</span>Combinações feitas para surpreender</div><div class="trust-item"><span class="trust-icon" aria-hidden="true">03</span>Seu momento, do seu jeito</div></div>
+    </section>
+    <section class="section menu-section" id="sabores">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Nosso cardápio</span>
-          <h2>Qual vai ser o seu Royale?</h2>
-          <p>Três combinações para você encontrar sua próxima favorita. Toque em “Adicionar” para montar seu pedido.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="flavor-visual visual-classic" aria-hidden="true">🍇</div>
-            <h3>Açaí Clássico</h3>
-            <p>Açaí com leite condensado e leite em pó. Uma combinação cremosa para quem ama o sabor clássico.</p>
-            <div class="card-bottom"><span class="tag">O clássico queridinho</span><button class="add-btn" onclick="addItem('classico')">Adicionar +</button></div>
+        <div class="section-heading"><div><span class="kicker">ESCOLHIDOS PARA VOCÊ</span><h2>Uma colherada e<br>o dia fica melhor.</h2></div><p>Receitas cremosas, ingredientes que se completam e aquele sabor que dá vontade de repetir. Qual vai ser o seu favorito?</p></div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.pexels.com/photos/8805202/pexels-photo-8805202.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Açaí clássico servido em uma tigela" loading="lazy"><span class="photo-label">O favorito da casa</span></div>
+            <div class="product-body"><div class="product-meta"><span>Clássicos Royale</span><span>400 ml</span></div><h3>Açaí Clássico</h3><p class="product-description">Açaí cremoso, leite condensado e leite em pó. O encontro perfeito entre intensidade e doçura.</p><div class="product-buy"><span class="price">R$ 20,00<small>400 ml · por unidade</small></span><button class="add-button" type="button" data-add="classico" aria-label="Adicionar Açaí Clássico ao pedido">Adicionar <span aria-hidden="true">+</span></button></div></div>
           </article>
-          <article class="card">
-            <div class="flavor-visual visual-strawberry" aria-hidden="true">🍓</div>
-            <h3>Açaí com Morango</h3>
-            <p>Açaí com morango e um toque especial de leite em pó. Uma combinação frutada e irresistível.</p>
-            <div class="card-bottom"><span class="tag">Toque frutado</span><button class="add-btn" onclick="addItem('morango')">Adicionar +</button></div>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.pexels.com/photos/566564/pexels-photo-566564.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Açaí com morangos frescos" loading="lazy"><span class="photo-label">Frescor em cada camada</span></div>
+            <div class="product-body"><div class="product-meta"><span>Frutado & cremoso</span><span>400 ml</span></div><h3>Açaí com Morango</h3><p class="product-description">Açaí com morangos e leite em pó: uma combinação fresca, delicada e cheia de personalidade.</p><div class="product-buy"><span class="price">R$ 20,00<small>400 ml · por unidade</small></span><button class="add-button" type="button" data-add="morango" aria-label="Adicionar Açaí com Morango ao pedido">Adicionar <span aria-hidden="true">+</span></button></div></div>
           </article>
-          <article class="card">
-            <div class="flavor-visual visual-passion" aria-hidden="true">🥭</div>
-            <h3>Mousse de Maracujá</h3>
-            <p>Açaí com mousse de maracujá, leite condensado e leite em pó. Equilíbrio especial entre cremosidade e sabor.</p>
-            <div class="card-bottom"><span class="tag">Combinação especial</span><button class="add-btn" onclick="addItem('maracuja')">Adicionar +</button></div>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.pexels.com/photos/4099236/pexels-photo-4099236.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Açaí com mousse e frutas tropicais" loading="lazy"><span class="photo-label">Um toque surpreendente</span></div>
+            <div class="product-body"><div class="product-meta"><span>Especial Royale</span><span>400 ml</span></div><h3>Açaí com Mousse de Maracujá</h3><p class="product-description">Açaí, mousse de maracujá, leite condensado e leite em pó. Equilíbrio tropical irresistível.</p><div class="product-buy"><span class="price">R$ 20,00<small>400 ml · por unidade</small></span><button class="add-button" type="button" data-add="maracuja" aria-label="Adicionar Açaí com Mousse de Maracujá ao pedido">Adicionar <span aria-hidden="true">+</span></button></div></div>
           </article>
         </div>
       </div>
     </section>
-
-    <section class="order" id="pedido">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">É fácil pedir</span>
-          <h2>Monte seu pedido em poucos toques</h2>
-          <p>Adicione seus sabores, ajuste as quantidades e envie sua seleção pelo Instagram.</p>
-        </div>
-        <div class="order-panel">
-          <div class="order-intro"><div><h3>Seu pedido Royale</h3><p>Confira os sabores que você escolheu.</p></div><span class="count" id="item-count">0 itens</span></div>
-          <div class="order-list" id="order-list"><div class="empty">Seu pedido está esperando por você. Escolha um sabor acima para começar! 💜</div></div>
-          <div class="order-footer">
-            <label class="field-label" for="customer-name">Seu nome (opcional)</label>
-            <input class="name-field" id="customer-name" type="text" maxlength="50" placeholder="Como podemos chamar você?">
-            <div class="order-actions">
-              <button class="btn btn-primary" onclick="sendOrder()">Enviar pedido pelo Instagram ↗</button>
-              <button class="btn btn-light" onclick="clearOrder()">Limpar pedido</button>
-            </div>
-            <p class="hint">Ao continuar, seu pedido será copiado. No Instagram, é só abrir a conversa e colar a mensagem. Valores, disponibilidade e entrega são confirmados no atendimento.</p>
-          </div>
-        </div>
+    <section class="section story-section" id="diferenciais">
+      <div class="wrap story-layout">
+        <div class="story-intro"><span class="kicker">A EXPERIÊNCIA ROYALE</span><h2>Não é só açaí.<br>É o seu momento.</h2><p>Criamos combinações que transformam uma pausa simples em uma experiência deliciosa. Um cuidado em cada camada, para você aproveitar sem pressa.</p><a class="button button-outline" href="#sabores">Encontrar meu sabor <span class="button-arrow" aria-hidden="true">↗</span></a></div>
+        <div class="benefit-list"><article class="benefit"><span class="benefit-number">01</span><div><h3>Cremosidade que conquista</h3><p>Uma base aveludada de açaí que deixa cada colherada ainda mais especial.</p></div></article><article class="benefit"><span class="benefit-number">02</span><div><h3>Combinações cheias de personalidade</h3><p>Clássico, frutado ou tropical: encontre o equilíbrio que tem a sua cara.</p></div></article><article class="benefit"><span class="benefit-number">03</span><div><h3>Um prazer para chamar de seu</h3><p>Porções de 400 ml pensadas para acompanhar o seu dia com mais sabor.</p></div></article></div>
       </div>
     </section>
-
-    <section class="why" id="sobre">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">A experiência Royale</span>
-          <h2>Seu momento, sua combinação</h2>
-          <p>Escolher seu açaí deve ser tão gostoso quanto aproveitar cada gole.</p>
-        </div>
-        <div class="benefits">
-          <div class="benefit"><span class="benefit-icon">💜</span><b>Combinações para escolher</b><p>Encontre o sabor que combina com sua vontade de hoje.</p></div>
-          <div class="benefit"><span class="benefit-icon">📲</span><b>Pedido sem complicação</b><p>Monte sua seleção no site e continue o atendimento pelo Instagram.</p></div>
-          <div class="benefit"><span class="benefit-icon">✨</span><b>Um toque especial</b><p>Uma experiência pensada para transformar sua pausa em um momento gostoso.</p></div>
-        </div>
+    <section class="cart-section" id="pedido">
+      <div class="wrap cart-layout">
+        <div><div class="cart-heading"><span class="kicker">SUA ESCOLHA, DO SEU JEITO</span><h2>Seu pedido Royale</h2><p>Revise seus sabores e quantidades antes de continuar pelo Instagram.</p></div><div class="cart-items" id="order-list" aria-live="polite"><div class="cart-empty">Sua sacola está esperando por um sabor especial.</div></div><button class="clear-button" id="clear-order" type="button" hidden>Limpar sacola</button></div>
+        <aside class="summary-card" aria-label="Resumo do pedido"><h3>Resumo da sacola</h3><div class="summary-line"><span>Unidades</span><span id="summary-count">0</span></div><div class="summary-line"><span>Volume</span><span id="summary-volume">0 ml</span></div><div class="summary-total"><span>Total</span><strong id="summary-total">R$ 0,00</strong></div><button class="button button-primary" id="send-order" type="button">Continuar pelo Instagram <span class="button-arrow" aria-hidden="true">↗</span></button><p class="summary-note">Valores exibidos para os produtos selecionados. Confirme disponibilidade e entrega pelo Direct.</p></aside>
       </div>
     </section>
-
-    <section class="final-cta">
-      <div class="wrap">
-        <h2>Já escolheu seu sabor?</h2>
-        <p>Seu próximo momento favorito pode começar agora. Monte seu pedido e fale com a Açaí Royale.</p>
-        <a class="btn btn-light" href="#sabores">Escolher meu açaí agora ↑</a>
-      </div>
-    </section>
+    <section class="closing"><div class="wrap"><span class="kicker">O PRÓXIMO MOMENTO É SEU</span><h2>Seu momento de sabor começa com uma escolha.</h2><p>Escolha sua combinação favorita e deixe a Açaí Royale fazer parte da sua pausa de hoje.</p><a class="button button-primary" href="#sabores">ESCOLHER MEU AÇAÍ <span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
   </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <div><strong style="color:#4d238f">AÇAÍ ROYALE</strong> · Seu momento, do seu jeito.</div>
-      <a class="social" id="instagram-footer" href="https://www.instagram.com/" target="_blank" rel="noopener">Acompanhe no Instagram ↗</a>
-      <div>© <span id="year"></span> Açaí Royale</div>
-    </div>
-  </footer>
-  <button class="instagram-float" type="button" onclick="sendOrder()" aria-label="Enviar sabores escolhidos para o Direct da Açaí Royale Gourmet" title="Enviar pedido pelo Instagram">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg>
-  </button>
+  <footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-wordmark">AÇAÍ ROYALE<small>GOURMET</small></span></a><p>Uma pausa com mais sabor. Feita para o seu momento.</p></div><a class="footer-social" id="instagram-footer" href="https://www.instagram.com/acairoyalegourmet/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg>@acairoyalegourmet <span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© <span id="year"></span> Açaí Royale Gourmet. Todos os direitos reservados.</span><span>Feito para transformar sua pausa em um momento especial.</span></div></div></footer>
+  <button class="instagram-float" id="instagram-order" type="button" aria-label="Preparar pedido e abrir Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    // PERSONALIZE AQUI: coloque o @ do Instagram sem o símbolo @.
     const INSTAGRAM_USERNAME = "acairoyalegourmet";
-
-    const flavors = {
-      classico: { name: "Açaí Clássico", description: "Açaí + leite condensado + leite em pó" },
-      morango: { name: "Açaí com Morango", description: "Açaí + morango + leite em pó" },
-      maracuja: { name: "Mousse de Maracujá", description: "Açaí + mousse de maracujá + leite condensado + leite em pó" }
+    const UNIT_PRICE = 2000;
+    const UNIT_VOLUME = 400;
+    const products = {
+      classico: { name: "Açaí Clássico", detail: "Açaí, leite condensado e leite em pó" },
+      morango: { name: "Açaí com Morango", detail: "Açaí, morango e leite em pó" },
+      maracuja: { name: "Açaí com Mousse de Maracujá", detail: "Açaí, mousse de maracujá, leite condensado e leite em pó" }
     };
     const cart = {};
-    const list = document.getElementById("order-list");
-    const count = document.getElementById("item-count");
+    const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const orderList = document.getElementById("order-list");
+    const countLabel = document.getElementById("header-count");
+    const cartLink = document.querySelector(".cart-link");
+    let toastTimer;
 
     function addItem(id) {
+      if (!products[id]) return;
       cart[id] = (cart[id] || 0) + 1;
       renderCart();
-      toast(flavors[id].name + " adicionado ao seu pedido!");
+      showToast(`${products[id].name} adicionado à sacola.`);
     }
-    function changeQty(id, amount) {
-      cart[id] = (cart[id] || 0) + amount;
+
+    function changeQuantity(id, change) {
+      if (!products[id] || !cart[id]) return;
+      cart[id] += change;
       if (cart[id] <= 0) delete cart[id];
       renderCart();
     }
-    function clearOrder() {
-      Object.keys(cart).forEach(key => delete cart[key]);
-      renderCart();
-      toast("Seu pedido foi limpo.");
-    }
-    function renderCart() {
-      const ids = Object.keys(cart);
-      const total = ids.reduce((sum, id) => sum + cart[id], 0);
-      count.textContent = total + (total === 1 ? " item" : " itens");
-      if (!ids.length) {
-        list.innerHTML = '<div class="empty">Seu pedido está esperando por você. Escolha um sabor acima para começar! 💜</div>';
-        return;
-      }
-      list.innerHTML = ids.map(id => `
-        <div class="order-row">
-          <div><strong>${flavors[id].name}</strong><small>${flavors[id].description}</small></div>
-          <div class="qty">
-            <button type="button" aria-label="Diminuir ${flavors[id].name}" onclick="changeQty('${id}',-1)">−</button>
-            <strong>${cart[id]}</strong>
-            <button type="button" aria-label="Aumentar ${flavors[id].name}" onclick="changeQty('${id}',1)">+</button>
-          </div>
-        </div>`).join("");
-    }
-    function toast(message) {
-      const el = document.getElementById("toast");
-      el.textContent = message;
-      el.classList.add("show");
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-    async function sendOrder() {
-      const ids = Object.keys(cart);
-      if (!ids.length) {
-        toast("Adicione pelo menos um sabor antes de continuar.");
-        document.getElementById("sabores").scrollIntoView({behavior:"smooth"});
-        return;
-      }
-      const customer = document.getElementById("customer-name").value.trim();
-      const lines = ids.map(id => `• ${flavors[id].name} — ${cart[id]} unidade(s)`);
-      const message = [
-        "Olá, Açaí Royale! 💜 Quero fazer um pedido:",
-        "",
-        ...lines,
-        "",
-        customer ? `Nome: ${customer}` : "",
-        "Podem me informar os valores e a disponibilidade, por favor?"
-      ].filter(Boolean).join("\n");
 
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const quantity = entries.reduce((sum, [, amount]) => sum + amount, 0);
+      const total = quantity * UNIT_PRICE;
+      countLabel.textContent = quantity;
+      cartLink.setAttribute("aria-label", `Ir para carrinho, ${quantity} ${quantity === 1 ? "item" : "itens"}`);
+      document.getElementById("summary-count").textContent = quantity;
+      document.getElementById("summary-volume").textContent = `${quantity * UNIT_VOLUME} ml`;
+      document.getElementById("summary-total").textContent = money.format(total / 100);
+      document.getElementById("clear-order").hidden = quantity === 0;
+
+      if (!entries.length) {
+        orderList.innerHTML = '<div class="cart-empty">Sua sacola está esperando por um sabor especial.</div>';
+        return;
+      }
+
+      orderList.innerHTML = entries.map(([id, amount]) => `
+        <article class="cart-row">
+          <div class="cart-product"><strong>${products[id].name}</strong><small>${products[id].detail}</small></div>
+          <span class="cart-unit">${money.format(UNIT_PRICE / 100)} / 400 ml</span>
+          <div class="quantity" aria-label="Quantidade de ${products[id].name}">
+            <button type="button" data-quantity="${id}" data-change="-1" aria-label="Diminuir ${products[id].name}">−</button>
+            <output aria-label="Quantidade">${amount}</output>
+            <button type="button" data-quantity="${id}" data-change="1" aria-label="Aumentar ${products[id].name}">+</button>
+          </div>
+        </article>`).join("");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    async function copyOrder(message) {
       try {
         await navigator.clipboard.writeText(message);
-        toast("Pedido copiado! Abrindo o Instagram…");
-      } catch (e) {
-        toast("Não foi possível copiar automaticamente. Confira o pedido e tente novamente.");
-      }
-      const username = INSTAGRAM_USERNAME.trim().replace(/^@/, "");
-      const url = username && username !== "SEU_USUARIO"
-        ? `https://ig.me/m/${encodeURIComponent(username)}`
-        : "https://www.instagram.com/";
-      window.open(url, "_blank", "noopener,noreferrer");
-      if (username === "SEU_USUARIO") {
-        setTimeout(() => toast("Configure seu @ do Instagram no código para abrir a conversa certa."), 1200);
+        return true;
+      } catch {
+        const field = document.createElement("textarea");
+        field.value = message;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        return copied;
       }
     }
+
+    async function sendOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        showToast("Escolha pelo menos um sabor para montar seu pedido.");
+        document.getElementById("sabores").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const total = entries.reduce((sum, [, amount]) => sum + amount, 0) * UNIT_PRICE;
+      const message = [
+        "Olá, Açaí Royale Gourmet! Quero fazer um pedido:",
+        "",
+        ...entries.map(([id, amount]) => `${products[id].name} — ${amount} × 400 ml — ${money.format(amount * UNIT_PRICE / 100)}`),
+        "",
+        `Total: ${money.format(total / 100)}`,
+        `Volume total: ${entries.reduce((sum, [, amount]) => sum + amount, 0) * UNIT_VOLUME} ml`,
+        "Podem confirmar a disponibilidade e as opções de entrega, por favor?"
+      ].join("\n");
+
+      window.open(`https://ig.me/m/${encodeURIComponent(INSTAGRAM_USERNAME)}`, "_blank", "noopener,noreferrer");
+      const copied = await copyOrder(message);
+      showToast(copied ? "Pedido copiado. Cole a mensagem no Direct da Açaí Royale." : "Direct aberto. Confira os itens na sacola e envie sua seleção.");
+    }
+
+    document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => addItem(button.dataset.add)));
+    orderList.addEventListener("click", event => {
+      const button = event.target.closest("[data-quantity]");
+      if (button) changeQuantity(button.dataset.quantity, Number(button.dataset.change));
+    });
+    document.getElementById("clear-order").addEventListener("click", () => {
+      Object.keys(cart).forEach(id => delete cart[id]);
+      renderCart();
+      showToast("Sua sacola foi limpa.");
+    });
+    document.getElementById("send-order").addEventListener("click", sendOrder);
+    document.getElementById("instagram-order").addEventListener("click", sendOrder);
     document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("instagram-footer").href =
-      INSTAGRAM_USERNAME !== "SEU_USUARIO"
-        ? `https://www.instagram.com/${encodeURIComponent(INSTAGRAM_USERNAME.replace(/^@/, ""))}/`
-        : "https://www.instagram.com/";
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.getElementById("main-navigation");
+    menuToggle.addEventListener("click", () => {
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!expanded));
+      menuToggle.setAttribute("aria-label", expanded ? "Abrir menu" : "Fechar menu");
+      navigation.classList.toggle("open", !expanded);
+    });
+    navigation.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+      }
+    });
     renderCart();
   </script>
 </body>
 </html>
-
